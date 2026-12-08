@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(246, 181, 69, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(90, 209, 255, 0.05), transparent 60%),
+    #06080b;
+  min-height: 100vh;
+}
+
+/* faint terminal grid */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* thin scrollbars inside panels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #252f3c transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #252f3c;
+  border-radius: 3px;
+}
+
+/* number inputs: hide spinners, keep keyboard stepping */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* coverage slider */
+input[type="range"].coverage {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f6b545 var(--fill, 50%), #1a222d var(--fill, 50%));
+  outline: none;
+}
+input[type="range"].coverage::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #06080b;
+  border: 3px solid #f6b545;
+  box-shadow: 0 0 0 4px rgba(246, 181, 69, 0.15);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="range"].coverage::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].coverage::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #06080b;
+  border: 3px solid #f6b545;
+  cursor: pointer;
+}
+input[type="range"].coverage:focus-visible {
+  box-shadow: 0 0 0 2px #5ad1ff;
+}
+
+/* wallet adapter button, restyled to match */
+.wallet-adapter-button.wallet-adapter-button-trigger {
+  background: #f6b545;
+  color: #06080b;
+  height: 36px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0 14px;
+}
+.wallet-adapter-button.wallet-adapter-button-trigger:not([disabled]):hover {
+  background: #ffc861;
+}
+.wallet-adapter-button-start-icon img {
+  width: 18px;
+  height: 18px;
+}
+.wallet-adapter-dropdown-list {
+  background: #0e1218;
+  border: 1px solid #1a222d;
+}
+.wallet-adapter-modal-wrapper {
+  background: #0e1218;
+  border: 1px solid #1a222d;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise-in {
+  animation: rise-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .rise-in {
+    animation: none;
+  }
+}

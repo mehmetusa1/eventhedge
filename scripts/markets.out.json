@@ -18,12 +18,12 @@
       "createSig": "Yqf3YoXW9cn8bJm9vGGieSuedhsgQRbjyqjE2HU9obTch8UrxDptZRwVoG5pAHk54dGvwSWT12U3xYnq7NBm8br"
     },
     {
-      "pubkey": "B4SPJzbSbdvyGuiB2uuMdpRptaL5WY6zpxdVfAzST55Q",
-      "label": "SOL above $75 by Jan 31, 2027?",
-      "triggerPrice": 75,
+      "pubkey": "BjFNToqoXqqtgbhHvQ5m92kGqaXW1V9i5N4rWXbbteF9",
+      "label": "SOL above $70 by Jan 31, 2027?",
+      "triggerPrice": 70,
       "direction": "above",
       "endsAt": "2027-01-31T23:59:00Z",
-      "createSig": "4tQVyaW7zmDBdm8YVrDpoJYeFGQCU1cXBAxgpwR2YytvxmABvgmEeSnJzArV5YRE1ECzgJezwY5kMPdGG5LSfvtg"
+      "createSig": "WGYzQ8wKYMyvvtFvqi7w7USGqUvg2oeiMqKG3zWFP5rv5gbEWfgMxSdezax5nBJfkDciMns8DsWujHdiD12HufG"
     }
   ]
 }
