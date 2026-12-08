@@ -1,0 +1,21 @@
+﻿const fs = require("fs"), path = require("path");
+const { Connection, Keypair, PublicKey } = require("@solana/web3.js");
+const anchor = require("@anchor-lang/core");
+const { PmAmmClient } = require("@pm-amm/sdk");
+const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
+const MINT = new PublicKey(process.argv[2]);
+(async () => {
+  const kp = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(path.join(__dirname,"..",".keys","demo-wallet.json"),"utf8"))));
+  const conn = new Connection("https://api.devnet.solana.com","confirmed");
+  const provider = new anchor.AnchorProvider(conn, new anchor.Wallet(kp), { commitment: "confirmed" });
+  const client = PmAmmClient.fromProvider(provider, PROGRAM_ID, MINT);
+  const all = await client.fetchAllMarkets();
+  console.log("total markets on program:", all.length);
+  const mine = all.filter(m => String(m.account.authority) === kp.publicKey.toBase58());
+  console.log("mine:", mine.length);
+  const m = mine[mine.length-1];
+  console.log("keys:", Object.keys(m.account).join(","));
+  console.log("name:", m.account.name, "pda:", String(m.publicKey));
+  const sw = await client.send.swap(m.publicKey, "usdcToYes", 5_000_000, 1);
+  console.log("swap result:", JSON.stringify(sw));
+})().catch(e => { console.error("FAIL:", e.message || e); if (e.logs) console.error(e.logs.slice(-8).join("\n")); process.exit(1); });

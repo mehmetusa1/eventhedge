@@ -1,0 +1,20 @@
+﻿const fs = require("fs"), path = require("path");
+const { Connection, Keypair, PublicKey } = require("@solana/web3.js");
+const { createMint, getOrCreateAssociatedTokenAccount, mintTo } = require("@solana/spl-token");
+const anchor = require("@anchor-lang/core");
+const { PmAmmClient } = require("@pm-amm/sdk");
+const PROGRAM_ID = new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
+(async () => {
+  const kp = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(path.join(__dirname,"..",".keys","demo-wallet.json"),"utf8"))));
+  const conn = new Connection("https://api.devnet.solana.com","confirmed");
+  const mint = await createMint(conn, kp, kp.publicKey, null, 6);
+  console.log("test mint:", mint.toBase58());
+  const ata = await getOrCreateAssociatedTokenAccount(conn, kp, mint, kp.publicKey);
+  await mintTo(conn, kp, mint, ata.address, kp, 10_000_000_000);
+  const provider = new anchor.AnchorProvider(conn, new anchor.Wallet(kp), { commitment: "confirmed" });
+  const client = PmAmmClient.fromProvider(provider, PROGRAM_ID, mint);
+  const r = await client.send.createMarket({ name: "TEST: SOL below $120 on Dec 31?", durationSecs: 12*86400, initialPriceBps: 3000, depositUsdc: 100 });
+  console.log("market:", r.marketPda.toBase58(), r.signature);
+  const sw = await client.send.swap(r.marketPda, "usdcToYes", 5_000_000, 1);
+  console.log("swap:", JSON.stringify(sw));
+})().catch(e => { console.error("FAIL:", e.message || e); if (e.logs) console.error(e.logs.slice(-8).join("\n")); process.exit(1); });

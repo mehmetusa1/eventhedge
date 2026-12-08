@@ -1,0 +1,29 @@
+{
+  "collateralMint": "D7UnqtxQHARgVUHCq6LysVYNBYRDad1E33vu6K3utYHK",
+  "markets": [
+    {
+      "pubkey": "FwNPrH619HxWowKdCuBMS6fr9NQvLkFFnCzT5b4XkyEw",
+      "label": "SOL below $50 by Dec 31, 2026?",
+      "triggerPrice": 50,
+      "direction": "below",
+      "endsAt": "2026-12-31T23:59:00Z",
+      "createSig": "2H2FY4vTyZ8coMGKBnucJpGeShYAncZ4xEJEJDmA2b4cj5BE7T33ghLU1edrhT5aP2Z5N8Udf8GynSbkWMB85tzb"
+    },
+    {
+      "pubkey": "FPfA3ZBxcuD1zJ4QXyVjg5KNomGgZLiC7VPfpRHTG6eH",
+      "label": "SOL below $45 by Jan 31, 2027?",
+      "triggerPrice": 45,
+      "direction": "below",
+      "endsAt": "2027-01-31T23:59:00Z",
+      "createSig": "Yqf3YoXW9cn8bJm9vGGieSuedhsgQRbjyqjE2HU9obTch8UrxDptZRwVoG5pAHk54dGvwSWT12U3xYnq7NBm8br"
+    },
+    {
+      "pubkey": "B4SPJzbSbdvyGuiB2uuMdpRptaL5WY6zpxdVfAzST55Q",
+      "label": "SOL above $75 by Jan 31, 2027?",
+      "triggerPrice": 75,
+      "direction": "above",
+      "endsAt": "2027-01-31T23:59:00Z",
+      "createSig": "4tQVyaW7zmDBdm8YVrDpoJYeFGQCU1cXBAxgpwR2YytvxmABvgmEeSnJzArV5YRE1ECzgJezwY5kMPdGG5LSfvtg"
+    }
+  ]
+}
