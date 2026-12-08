@@ -25,16 +25,16 @@ function PnlChart({ table }: { table: ScenarioTable }) {
   const maxAbs = Math.max(1, ...groups.flatMap((g) => [Math.abs(g.unhedged), Math.abs(g.hedged)]));
   // Layout: values above positive bars / below negative bars, group labels on
   // the bottom line with their own clearance so nothing collides.
-  const W = 420;
-  const H = 124;
-  const mid = 56;
-  const half = 40;
-  const barW = 34;
+  const W = 520;
+  const H = 220;
+  const mid = 100;
+  const half = 80;
+  const barW = 70;
   const scale = (v: number) => (Math.abs(v) / maxAbs) * half;
 
   return (
     <figure aria-label="Net PnL with and without hedge" className="mt-2">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-[124px] w-full" role="img">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-[220px] w-full" role="img">
         <title>Net PnL per scenario, without hedge versus with hedge</title>
         <line x1="0" x2={W} y1={mid} y2={mid} stroke="#252f3c" strokeDasharray="3 3" />
         {groups.map((g, gi) => {
@@ -48,7 +48,7 @@ function PnlChart({ table }: { table: ScenarioTable }) {
               {bars.map((b) => {
                 const h = Math.max(1.5, scale(b.v));
                 const y = b.v >= 0 ? mid - h : mid;
-                const ty = b.v >= 0 ? y - 3 : y + h + 9;
+                const ty = b.v >= 0 ? y - 5 : y + h + 15;
                 return (
                   <g key={b.name}>
                     <rect
@@ -61,13 +61,13 @@ function PnlChart({ table }: { table: ScenarioTable }) {
                       opacity={b.name === "no hedge" ? 0.55 : 0.9}
                       style={{ transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)" }}
                     />
-                    <text x={b.x + barW / 2} y={ty} textAnchor="middle" fontSize="9" fill="#b4bfcd" fontFamily="var(--font-mono)">
+                    <text x={b.x + barW / 2} y={ty} textAnchor="middle" fontSize="13" fill="#d5dce6" fontFamily="var(--font-mono)">
                       {usd(b.v, true).replace(".00", "")}
                     </text>
                   </g>
                 );
               })}
-              <text x={cx} y={H - 1} textAnchor="middle" fontSize="9.5" fill="#8795a8">
+              <text x={cx} y={H - 1} textAnchor="middle" fontSize="13" fill="#a9b6c6">
                 {g.label}
               </text>
             </g>

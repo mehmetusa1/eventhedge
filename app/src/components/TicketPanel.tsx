@@ -176,7 +176,9 @@ export default function TicketPanel({
             </ul>
           )}
           {!working && blockers.length === 0 && (
-            <p className="text-[11px] text-ink-400">One transaction: create token accounts if missing + pm-AMM swap.</p>
+            <p className="text-[11px] text-ink-400">
+              One transaction: create token accounts if missing + pm-AMM swap. Phantom: Settings → Developer Settings → Testnet Mode → Solana Devnet.
+            </p>
           )}
         </div>
       </div>
