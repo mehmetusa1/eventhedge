@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+.env.*
+.keys/
+*.json.key
+*keypair*.json
+*.mp4
