@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: eventhedge
+    runtime: node
+    plan: free
+    rootDir: app
+    buildCommand: npm install && npm run build
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
+    healthCheckPath: /api/faucet
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_USDC_MINT
+        value: D7UnqtxQHARgVUHCq6LysVYNBYRDad1E33vu6K3utYHK
+      - key: NEXT_PUBLIC_RPC_URL
+        value: https://api.devnet.solana.com
+      - key: FAUCET_SECRET_KEY
+        sync: false
